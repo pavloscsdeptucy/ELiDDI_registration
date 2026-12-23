@@ -1,0 +1,18 @@
+Dear {{ first_name }} {{ last_name }},
+
+{% if reissued %}As requested, here is your new MUMTIME login code. Your previous code no longer works. Your progress and answers have been kept.{% else %}Thank you for completing the consent form and agreeing to take part in MUMTIME!
+
+Your personal login code has been generated.{% endif %}
+
+YOUR LOGIN CODE: {{ code }}
+
+Please keep this code safe. You will need it to log in to your questionnaire and time diaries.
+Go to the study: {{ study_url }}
+Lost your code, or need to change your details? {{ base_url }}/account
+{% if not reissued %}
+Confirmation of consent: this email confirms that you submitted the MUMTIME consent form and agreed to participate by selecting the relevant consent statements.
+{% endif %}
+Warm regards,
+The MUMTIME Research Team
+University of Cyprus
+MUMTIME - Grant Agreement ID: 101271573 (Marie Sklodowska-Curie Actions)

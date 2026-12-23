@@ -1,0 +1,8 @@
+{% extends "email/_layout.html" %}
+{% block content %}
+<h1>Manage your details</h1>
+<p>Dear {{ first_name }},</p>
+<p>You asked to update your details or request a new login code. Use the button below. The link is valid for 30 minutes.</p>
+<div class="button-wrap"><a class="button" href="{{ link }}">MANAGE MY DETAILS</a></div>
+<p>If you did not make this request, you can ignore this email. Nothing will change.</p>
+{% endblock %}

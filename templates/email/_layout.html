@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUMTIME</title>
+<style>
+:root{--navy:#263d38;--sage:#e8eee8;--cream:#f5f0e7;--text:#46534e}
+*{box-sizing:border-box}
+body{margin:0;padding:30px 14px;background:#f2f4f2;color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+.preview-label{max-width:680px;margin:0 auto 14px;text-align:center;color:#68756f;font-size:13px}
+.email{max-width:680px;margin:auto;background:#fff;border:1px solid #e5e9e5;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(38,61,56,.08)}
+header{padding:12px 20px;background:var(--cream);text-align:center}
+.logo{display:block;width:190px;max-width:70%;height:auto;margin:0 auto 7px}
+.content{padding:34px 42px}
+h1{margin:0 0 20px;color:var(--navy);font-size:27px;line-height:1.25;text-align:center}
+p{margin:0 0 16px;font-size:15px}
+.idbox{margin:25px 0;padding:22px 18px;background:var(--sage);border:1px solid #dce5dc;border-radius:12px;text-align:center}
+.idlabel{display:block;color:#52635b;font-size:11px;font-weight:bold;letter-spacing:1.2px}
+.participant-id{display:block;color:var(--navy);font-size:30px;font-weight:bold;letter-spacing:1.5px}
+.idnote{display:block;margin-top:7px;color:#627169;font-size:12px}
+h2{margin:24px 0 8px;color:var(--navy);font-size:18px}
+.button-wrap{margin:22px 0 25px;text-align:center}
+.button{display:inline-block;padding:14px 28px;background:var(--navy);border:1px solid var(--navy);border-radius:7px;color:#fff!important;font-size:14px;font-weight:bold;text-decoration:none}
+.confirmation{margin:25px 0;padding:16px 18px;background:#faf8f3;border-left:3px solid #c9b99f;border-radius:4px}
+.confirmation h2{margin:0 0 7px;font-size:16px}
+.confirmation p{margin:0;color:#59645e;font-size:13px}
+.signoff{margin-top:24px}.signoff strong{color:var(--navy)}
+footer{padding:22px 20px;background:var(--cream);text-align:center}
+.logos{display:flex;align-items:center;justify-content:center;gap:25px;margin-bottom:14px}
+.logos img{width:auto;max-width:125px;max-height:48px;object-fit:contain}
+.footer-title{margin:0 0 4px;color:#52635b;font-size:12px;font-weight:bold}
+.footer-note{margin:0;color:#657169;font-size:11px}
+.note{max-width:680px;margin:15px auto 0;color:#758079;font-size:11px;text-align:center}
+@media(max-width:600px){body{padding:14px 8px}.content{padding:27px 21px}h1{font-size:23px}p{font-size:14px}.participant-id{font-size:26px}.logos{gap:15px}.logos img{max-width:105px;max-height:42px}.button{display:block}}
+</style>
+</head>
+<body>
+<main class="email">
+<header>
+<img class="logo" src="{{ base_url }}/static/img/mumtime-logo-transparent.png" alt="MUMTIME logo">
+</header>
+<section class="content">
+{% block content %}{% endblock %}
+<p class="signoff">Warm regards,<br><strong>The MUMTIME Research Team</strong><br>University of Cyprus</p>
+</section>
+<footer>
+<div class="logos">
+<img src="{{ base_url }}/static/img/UCY-eng-logo.png" alt="University of Cyprus">
+<img src="{{ base_url }}/static/img/EU-logo.png" alt="European Union">
+</div>
+<p class="footer-title">MUMTIME · Grant Agreement ID: 101271573</p>
+<p class="footer-note">Funded under the Marie Skłodowska-Curie Actions (MSCA)</p>
+</footer>
+</main>
+</body>
+</html>

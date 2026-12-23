@@ -1,0 +1,29 @@
+{% extends "email/_layout.html" %}
+{% block content %}
+<h1>{% if reissued %}Your new login code{% else %}Welcome to MUMTIME!{% endif %}</h1>
+<p>Dear {{ first_name }} {{ last_name }},</p>
+{% if reissued %}
+<p>As requested, here is your new login code. Your previous code no longer works. Your progress and answers have been kept.</p>
+{% else %}
+<p>Thank you for completing the consent form and agreeing to take part in MUMTIME!</p>
+<p>Your personal login code has been generated:</p>
+{% endif %}
+<div class="idbox">
+<span class="idlabel">YOUR LOGIN CODE</span>
+<span class="participant-id">{{ code }}</span>
+<span class="idnote">Please keep this code safe throughout the study.</span>
+</div>
+<p>You will need this code to log in to your questionnaire and time diaries throughout the study.</p>
+<h2>Ready to get started?</h2>
+<p>Click the link below, then enter your code on the login page.</p>
+<div class="button-wrap"><a class="button" href="{{ study_url }}">GO TO THE STUDY</a></div>
+<p>Please save this email so that you can easily find your code when you return to complete your time diaries.</p>
+<p>Lost your code, or need to change your details? Go to <a href="{{ base_url }}/account">{{ base_url }}/account</a>.</p>
+{% if not reissued %}
+<div class="confirmation">
+<h2>Confirmation of consent</h2>
+<p>This email confirms that you submitted the MUMTIME consent form and indicated your agreement to participate in the study by selecting the relevant consent statements. A copy of this email may be retained for your records.</p>
+</div>
+<p>Thank you for contributing to research on mothers' everyday lives and time use in Cyprus.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up the ELiDDI registration database
+
+[Service]
+Type=oneshot
+User=eliddi
+Group=eliddi
+# Gives REGISTRATION_DATABASE, so the script backs up the file the service uses.
+EnvironmentFile=/etc/eliddi-registration.env
+ExecStart=/opt/eliddi-registration/deploy/backup.sh

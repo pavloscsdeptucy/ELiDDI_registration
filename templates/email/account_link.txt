@@ -1,0 +1,9 @@
+Dear {{ first_name }},
+
+You asked to update your details or request a new login code. Open this link (valid for 30 minutes):
+
+{{ link }}
+
+If you did not make this request, ignore this email. Nothing will change.
+
+The MUMTIME Research Team, University of Cyprus

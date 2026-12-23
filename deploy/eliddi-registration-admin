@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Runs the registration app's command line (init-db, withdraw, progress) with the same
+# settings as the service.  Usage:  sudo -u eliddi deploy/eliddi-registration-admin <command> [args]
+#   init-db                       create the database (safe to repeat)
+#   withdraw EMAIL [--erase]      block a participant's login, or erase them completely
+#   progress                      list each active participant's progress at the backend
+set -euo pipefail
+set -a
+. /etc/eliddi-backend.env
+. /etc/eliddi-registration.env
+set +a
+
+export PYTHONPATH=/opt/eliddi-registration
+cd /var/lib/eliddi
+exec /opt/eliddi-registration/venv/bin/flask --app app "$@"

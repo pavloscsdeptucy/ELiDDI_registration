@@ -1,0 +1,7 @@
+Dear {{ first_name }},
+
+The email address linked to your MUMTIME registration was changed. Future emails will go to the new address.
+
+If you did not make this change, please contact mylona.elena@ucy.ac.cy.
+
+The MUMTIME Research Team, University of Cyprus

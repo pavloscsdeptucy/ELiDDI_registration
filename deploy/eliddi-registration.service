@@ -1,0 +1,35 @@
+[Unit]
+Description=ELiDDI registration service (sign-up, consent and login-code emails for a study)
+After=network.target eliddi-backend.service
+Documentation=https://github.com/pavloscsdeptucy/ELiDDI_registration
+
+[Service]
+User=eliddi
+Group=eliddi
+WorkingDirectory=/var/lib/eliddi
+# The first file gives ELIDDI_REGISTRATION_KEY (set once, by the backend); the second the rest.
+EnvironmentFile=/etc/eliddi-backend.env
+EnvironmentFile=/etc/eliddi-registration.env
+# Listens on this machine only; nginx is the one reachable from outside.
+# One worker: the rate limits are kept in memory, so more workers would each count separately.
+ExecStart=/opt/eliddi-registration/venv/bin/gunicorn \
+    --pythonpath /opt/eliddi-registration \
+    --bind 127.0.0.1:8001 \
+    --workers 1 \
+    --threads 4 \
+    --timeout 30 \
+    --access-logfile - \
+    --error-logfile - \
+    'app:app'
+Restart=on-failure
+RestartSec=3
+
+# Run with as little access as the service needs
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/eliddi
+
+[Install]
+WantedBy=multi-user.target

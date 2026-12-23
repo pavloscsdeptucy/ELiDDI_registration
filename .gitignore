@@ -1,0 +1,18 @@
+# settings with secrets
+.env
+*.env
+
+# local databases
+instance/*.db*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editor
+.vscode/
+
+# exports with personal data
+consents.csv

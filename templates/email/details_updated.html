@@ -1,0 +1,8 @@
+{% extends "email/_layout.html" %}
+{% block content %}
+<h1>Your details were updated</h1>
+<p>Dear {{ first_name }} {{ last_name }},</p>
+<p>This is to confirm that your contact details in the MUMTIME study records were changed. Your login code is unchanged.</p>
+<p>If you did not make this change, please contact the research team at <a href="mailto:mylona.elena@ucy.ac.cy">mylona.elena@ucy.ac.cy</a>.</p>
+<p>You can manage your details or request a new login code at any time at <a href="{{ base_url }}/account">{{ base_url }}/account</a>.</p>
+{% endblock %}
